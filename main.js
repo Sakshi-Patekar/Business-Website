@@ -7,7 +7,7 @@
 // 3. Paste the last part (abcdwxyz) below, between the quotes.
 // Until you do, the form falls back to opening the visitor's email app.
 // ======================================================================
-const FORMSPREE_ID = 'YOUR_FORM_ID';
+const FORMSPREE_ID = 'xeakqozy';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
@@ -58,6 +58,8 @@ tag('.form', 'reveal left');
 tag('#location', 'reveal right');
 tag('.floor-panel, .stack', 'reveal');
 tag('.band h2, .band .btn');
+tag('.why-card', 'reveal', 0.1);
+tag('.faq details', 'reveal', 0.05);
 tag('.foot > div');
 
 const revealables = document.querySelectorAll('.reveal, .reveal-img');
@@ -177,8 +179,12 @@ if (form) {
   const btn = form.querySelector('button[type=submit]');
   const btnLabel = btn.innerHTML;
   FLOORS.filter(f => f.area).forEach(f => { const o = document.createElement('option'); o.textContent = f.label + ' floor'; sel.appendChild(o); });
-  const pre = new URLSearchParams(location.search).get('floor');
+  const qs = new URLSearchParams(location.search);
+  const pre = qs.get('floor');
   if (pre) sel.value = pre;
+  const typeSel = form.elements.type;
+  const types = { visit: 'Schedule a site visit', plans: 'Request floor plans & brochure', lease: 'Leasing enquiry' };
+  if (typeSel && types[qs.get('type')]) typeSel.value = types[qs.get('type')];
 
   const configured = FORMSPREE_ID && FORMSPREE_ID !== 'YOUR_FORM_ID';
 
@@ -196,7 +202,7 @@ if (form) {
 
     // Not set up yet: fall back to the visitor's email app
     if (!configured) {
-      const body = [`Name: ${d.name}`, `Company: ${d.company || '-'}`, `Email: ${d.email}`, `Phone: ${d.phone}`,
+      const body = [`Enquiry type: ${d.type || '-'}`, `Name: ${d.name}`, `Company: ${d.company || '-'}`, `Email: ${d.email}`, `Phone: ${d.phone}`,
         `Space needed: ${d.size || '-'}`, `Preferred floor: ${d.floor || 'Any'}`, '', d.message || ''].join('\n');
       location.href = 'mailto:sameer.patekar@ilfsindia.com?cc=eanam.khan@ilfsindia.com&subject=' +
         encodeURIComponent('Business Arcade enquiry from ' + d.name) + '&body=' + encodeURIComponent(body);

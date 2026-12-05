@@ -363,3 +363,37 @@ h1{font-weight:600}
   .hl{background-size:100% 100%}
   html{scroll-behavior:auto}
 }
+
+/* ===== Review additions: Why Lower Parel, FAQ, map, plans, extra CTAs ===== */
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.band-btns{display:flex;flex-wrap:wrap;gap:12px}
+.band .btn.ghost{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none}
+.band .btn.ghost:hover{background:#fff;color:var(--coral-d)}
+.btn.alt.light{color:#fff;border-color:#fff}
+.btn.alt.light:hover{background:#fff;color:var(--teal)}
+.foot-links a{font-weight:700}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.why-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:26px;transition:transform .4s var(--ease),background .4s}
+.why-card:hover{transform:translateY(-4px);background:rgba(255,255,255,.1)}
+.why-card h3{margin-top:0}
+.why-card p{color:#cfe5e2}
+.dist-list,.tick-list{list-style:none;margin:0;padding:0}
+.dist-list li{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.dist-list b{color:#ffb199;white-space:nowrap}
+.tick-list li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid rgba(255,255,255,.14)}
+.tick-list li::before{content:"";position:absolute;left:2px;top:.95em;width:13px;height:7px;border-left:3px solid #ffb199;border-bottom:3px solid #ffb199;transform:rotate(-45deg)}
+.map{margin-top:22px;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/3;background:#e8e2d4}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.faq{max-width:860px;display:grid;gap:12px}
+.faq details{background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:0 22px;transition:box-shadow .3s}
+.faq details[open]{box-shadow:var(--shadow);background:#fff}
+.faq summary{cursor:pointer;list-style:none;padding:18px 34px 18px 0;font-weight:700;color:var(--teal);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.5rem;color:var(--coral);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--muted)}
+.gallery.plans{grid-auto-rows:240px}
+.gallery.plans .g-item{background:#fff;border:1px solid var(--line)}
+.gallery.plans img{object-fit:contain;padding:10px}
+@media(max-width:960px){.why-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.band-btns{width:100%}.band-btns .btn{flex:1;text-align:center}}
